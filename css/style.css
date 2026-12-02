@@ -1016,3 +1016,30 @@ body:has(dialog[open]) {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* Mobile-only art direction */
+.mobile-hero-title, .mobile-session { display: none; }
+@media (max-width: 760px) {
+  .hero { background: var(--paper) url('../images/background.jpg') center/cover no-repeat; padding: 5vw 6.8vw 14vw; min-height: 100svh; }
+  .hero-copy { background: none; padding: 0; overflow: visible; display: block; }
+  .hero .desktop-hero-title, .hero-copy .session { display: none; }
+  .hero .mobile-hero-title { display: block; font: 400 clamp(25px, 7.1vw, 48px)/1.04 Inter, Arial, sans-serif; letter-spacing: -.03em; color: var(--wine); }
+  .hero-copy p { font: 400 clamp(12px, 3.05vw, 20px)/1.5 Inter, Arial, sans-serif; letter-spacing: -.03em; margin: 4vw 0 0; max-width: 95%; }
+  .hero .portrait { width: 78%; align-self: flex-end; aspect-ratio: 398/557; margin-top: 10vw; border-radius: 7px; background-position: center top; }
+  .hero .mobile-session { display: block; align-self: center; width: auto; max-width: 90%; margin-top: 14vw; padding: 14px 22px; min-height: 44px; font-size: clamp(11px, 2.8vw, 15px); }
+  .professional { background-image: url('../images/professional-mobile.jpg'); background-size: 100% 100%; background-position: center; min-height: max(660px, 164.35vw); padding: 6vw 5vw; }
+  .professional h2 { font-size: clamp(19px, 5vw, 32px); }
+  .professional-grid { flex: 1; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: 1fr 36% 1fr; gap: 0 12px; padding: 0; font-size: clamp(12px, 3.3vw, 19px); align-items: center; }
+  .professional-grid > div:nth-child(-n+2) { grid-row: 1; }
+  .professional-grid > div:nth-child(n+3) { grid-row: 3; }
+  .professional-grid > div:nth-child(odd) { grid-column: 1; }
+  .professional-grid > div:nth-child(even) { grid-column: 2; }
+}
+
+/* Mobile reading order */
+@media (max-width: 760px) {
+  .about-copy { grid-row: 1; }
+  .about-photo { grid-row: 2; }
+  .principles-flower { grid-row: 1; }
+  .principles-copy { grid-row: 2; }
+}
